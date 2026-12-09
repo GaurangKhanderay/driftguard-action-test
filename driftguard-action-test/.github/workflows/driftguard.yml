@@ -1,0 +1,32 @@
+name: Driftguard Integration Test
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  driftguard:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout consumer repository
+        uses: actions/checkout@v4
+
+      - name: Run Driftguard
+        id: driftguard
+        uses: GaurangKhanderay/DriftGuard/packages/action@main
+        with:
+          fail-on: error
+          working-directory: .
+          sarif-file: driftguard-results.sarif
+
+      - name: Upload SARIF artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: driftguard-sarif
+          path: driftguard-results.sarif
+          if-no-files-found: warn
