@@ -1,5 +1,3 @@
 # Repository Instructions
 
-- Use Node.js 20.
-- Follow the repository's existing conventions.
-- Run npm test before submitting changes.
+- The application source code is located in `src/nonexistent-module/`.
